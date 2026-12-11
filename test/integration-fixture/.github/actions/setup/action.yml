@@ -1,0 +1,7 @@
+name: Local Setup Action
+description: Minimal local composite action fixture
+runs:
+  using: composite
+  steps:
+    - run: echo "Setup complete"
+      shell: bash

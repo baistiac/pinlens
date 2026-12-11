@@ -1,0 +1,17 @@
+name: Integration Fixture CI
+
+on:
+  push:
+
+jobs:
+  call-reusable:
+    uses: ./.github/workflows/reusable.yml
+
+  call-missing:
+    uses: ./.github/workflows/missing.yml
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup

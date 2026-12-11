@@ -1,0 +1,116 @@
+{
+  "name": "pinlens",
+  "displayName": "PinLens — GitHub Actions SHA Pinning",
+  "description": "Inspect, pin, and upgrade GitHub Actions SHA refs with inline CodeLens, Hover, Quick Fixes, and accurate local workflow resolution.",
+  "version": "0.1.0",
+  "publisher": "baistiac",
+  "author": {
+    "name": "baistiac"
+  },
+  "license": "MIT",
+  "pricing": "Free",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/baistiac/pinlens"
+  },
+  "homepage": "https://github.com/baistiac/pinlens#readme",
+  "bugs": {
+    "url": "https://github.com/baistiac/pinlens/issues"
+  },
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "github-actions",
+    "actions",
+    "sha",
+    "pinning",
+    "security",
+    "supply-chain",
+    "codelens",
+    "yaml",
+    "workflows",
+    "ci"
+  ],
+  "activationEvents": [
+    "workspaceContains:.github/workflows",
+    "onLanguage:yaml",
+    "onLanguage:github-actions-workflow"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "pinlens.pinAllInFile",
+        "title": "PinLens: Pin all actions in file"
+      },
+      {
+        "command": "pinlens.showSummary",
+        "title": "PinLens: Show Summary"
+      },
+      {
+        "command": "pinlens.refreshCache",
+        "title": "PinLens: Refresh Release Info"
+      },
+      {
+        "command": "pinlens.setToken",
+        "title": "PinLens: Set GitHub Token"
+      },
+      {
+        "command": "pinlens.clearToken",
+        "title": "PinLens: Clear GitHub Token"
+      }
+    ],
+    "configuration": {
+      "title": "PinLens",
+      "properties": {
+        "pinlens.useGitHubAuth": {
+          "type": "boolean",
+          "default": false,
+          "description": "When enabled, use VS Code's built-in GitHub authentication session (if already signed in) for higher api.github.com rate limits."
+        },
+        "pinlens.cacheTtlMinutes": {
+          "type": "number",
+          "default": 360,
+          "minimum": 5,
+          "maximum": 10080,
+          "description": "Time-to-live (in minutes) for cached GitHub release and tag metadata. Defaults to 360 (6 hours)."
+        },
+        "pinlens.enableCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline CodeLens annotations above GitHub Actions uses: lines."
+        },
+        "pinlens.enableLocalRefDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check local reusable workflows and local actions relative to the workspace root containing the .github directory."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --sourcemap",
+    "typecheck": "tsc --noEmit",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "test": "npm run compile-tests && mocha 'out-test/test/**/*.test.js'",
+    "compile-integration": "tsc -p tsconfig.integration.json",
+    "test:integration": "npm run build && npm run compile-integration && /usr/bin/xvfb-run -a -s '-screen 0 1280x800x24' node out-integration/runTest.js",
+    "vscode:prepublish": "npm run build",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^3.1.0",
+    "esbuild": "^0.25.0",
+    "mocha": "^11.1.0",
+    "typescript": "^5.7.3"
+  }
+}

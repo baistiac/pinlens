@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "lib": ["ES2022"],
+    "outDir": "out-test",
+    "rootDir": ".",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "sourceMap": true
+  },
+  "include": [
+    "src/parser.ts",
+    "src/semver.ts",
+    "src/github.ts",
+    "src/resolver.ts",
+    "src/localRefs.ts",
+    "test/*.test.ts"
+  ],
+  "exclude": [
+    "test/integration/**"
+  ]
+}

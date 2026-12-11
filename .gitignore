@@ -1,0 +1,8 @@
+node_modules/
+dist/
+out/
+out-test/
+out-integration/
+.vscode-test/
+*.vsix
+.DS_Store
