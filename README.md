@@ -84,3 +84,9 @@ If a rate limit (`403` / `429`) is encountered, PinLens backs off until the rese
 Related: [CalmCI reusable workflow templates](https://baistiac.github.io/calmci-site/)
 
 *PinLens is an independent project and is not affiliated with GitHub or any employer.*
+
+## Related
+
+- [calmci-speedup-examples](https://github.com/baistiac/calmci-speedup-examples): free example workflows (MIT), all SHA-pinned.
+- [calmci-lite](https://github.com/baistiac/calmci-lite): two free, commented workflows, including a workflow hygiene check.
+- Paid, from the same author (disclosure: I make and sell both): the [CalmCI Reusable GitHub Actions Workflow Pack](https://buy.polar.sh/polar_cl_qvj6QXRawhkFOXmhJ9gohlATxRJtanHrpaoH24PIPu9?utm_source=github&utm_medium=readme&utm_campaign=calmci-evergreen&utm_content=readme) (US$19) and the [GitHub Actions CI Speed-Up Guide](https://buy.polar.sh/polar_cl_fWhAqV3aN3KGwGvwAwUsbLN0ns5hgoR3BOMFu05EHAS?utm_source=github&utm_medium=readme&utm_campaign=speedup-guide&utm_content=readme) (US$7).
