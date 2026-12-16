@@ -2,6 +2,11 @@
 
 All notable changes to **PinLens** will be documented in this file.
 
+## [0.1.1] - 2026-12-16
+
+### Changed
+- Docs: README updates (Related projects). No code changes.
+
 ## [0.1.0] - Unreleased
 
 ### Added

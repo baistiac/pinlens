@@ -2,7 +2,7 @@
   "name": "pinlens",
   "displayName": "PinLens — GitHub Actions SHA Pinning",
   "description": "Inspect, pin, and upgrade GitHub Actions SHA refs with inline CodeLens, Hover, Quick Fixes, and accurate local workflow resolution.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "baistiac",
   "author": {
     "name": "baistiac"
